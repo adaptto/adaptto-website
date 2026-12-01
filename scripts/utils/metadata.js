@@ -4,12 +4,18 @@ const titleSuffixPattern = /^(.+)(\s-|,)\s+adaptTo\(\)\s+\d+\s*$/;
 
 /**
  * Splits a comma-separated value to array (trimming the values).
- * @param {string} value Comma-separated value
+ * Also accepts a real array (typed query index), which is returned with trimmed values.
+ * @param {string|string[]} value Comma-separated value or array
  * @returns {string[]} Value array
  */
 export function parseCSVArray(value) {
+  if (Array.isArray(value)) {
+    return value
+      .map((item) => String(item).trim())
+      .filter((item) => item !== '');
+  }
   if (value) {
-    return value.split(',')
+    return String(value).split(',')
       .map((item) => item.trim())
       .filter((item) => item !== '');
   }
@@ -17,12 +23,16 @@ export function parseCSVArray(value) {
 }
 
 /**
- * Parses Splits a comma-separated value to array (trimming the values).
+ * Parses a JSON array string to array.
+ * Also accepts a real array (typed query index).
  * Falls back to parseCSVArray if string is not valid JSON.
- * @param {string} value JSON array as string
+ * @param {string|string[]} value JSON array as string, or array
  * @returns {string[]} Value array
  */
 export function parseJsonArray(value) {
+  if (Array.isArray(value)) {
+    return parseCSVArray(value);
+  }
   if (value) {
     try {
       return JSON.parse(value);
