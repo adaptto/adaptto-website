@@ -1,4 +1,4 @@
-import { append } from '../../scripts/utils/dom.js';
+import { append, unwrap } from '../../scripts/utils/dom.js';
 import { addArchiveLinks, getSiteRootPathAlsoForSpeakerPath } from '../../scripts/utils/site.js';
 import { decorateAnchors } from '../../scripts/services/LinkHandler.js';
 import { getFetchCacheOptions } from '../../scripts/utils/fetch.js';
@@ -9,6 +9,11 @@ import { decorateIcons } from '../../scripts/aem.js';
  */
 function decorateFooterNav(footerNav) {
   footerNav.classList.add('section-footernav');
+
+  // DA/Experience Workspace wraps column headings in an extra <p>
+  // (<li><p>Heading</p><ul>…</ul></li>). Unwrap it so the DOM matches the
+  // legacy markup (<li>Heading<ul>…</ul></li>) that the CSS expects.
+  footerNav.querySelectorAll('li > p').forEach(unwrap);
 
   // add archive links to last footernav item
   addArchiveLinks(footerNav);

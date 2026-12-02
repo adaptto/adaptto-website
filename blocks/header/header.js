@@ -1,4 +1,4 @@
-import { append, prepend } from '../../scripts/utils/dom.js';
+import { append, prepend, unwrap } from '../../scripts/utils/dom.js';
 import { addArchiveLinks, getSiteRootPathAlsoForSpeakerPath } from '../../scripts/utils/site.js';
 import { decorateAnchors } from '../../scripts/services/LinkHandler.js';
 import { getFetchCacheOptions } from '../../scripts/utils/fetch.js';
@@ -8,6 +8,11 @@ import { decorateButtons } from '../../scripts/utils/buttons.js';
  * @param {Element} nav
  */
 function decorateMainNav(nav) {
+  // DA/Experience Workspace wraps top-level nav items in an extra <p>
+  // (<li><p><a></p></li>). Unwrap it so the DOM matches the legacy markup
+  // (<li><a></a></li>) that the CSS and the logic below expect.
+  nav.querySelectorAll('li > p').forEach(unwrap);
+
   // mobile navigation
   const mobileNavH1 = prepend(nav, 'h1', 'mobile-nav');
   const mobileNavAnchor = append(mobileNavH1, 'a');
