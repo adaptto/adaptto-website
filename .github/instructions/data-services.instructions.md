@@ -13,9 +13,10 @@ should **not** parse the raw JSON themselves. There are two data sources, both p
 ## Query index (`QueryIndex.js`, `QueryIndexItem.js`)
 
 `getQueryIndex()` fetches `/query-index.json` once and **caches the promise** (singleton). Tests
-reset it with `clearQueryIndexCache()`. Each raw row is mapped onto a `QueryIndexItem`
-(`Object.assign(new QueryIndexItem(), row)`), and the placeholder `default-meta-image.png` is
-nulled out.
+reset it with `clearQueryIndexCache()`. EDS delivers 1,000 rows per response at most; if `total` is
+higher, the remaining pages are fetched with `offset`/`limit`. Each raw row is mapped onto a
+`QueryIndexItem` (`Object.assign(new QueryIndexItem(), row)`), and the placeholder
+`default-meta-image.png` is nulled out.
 
 `QueryIndexItem` is the canonical page/metadata record. Fields are strings as stored; helper
 methods parse them:
