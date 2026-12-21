@@ -77,3 +77,20 @@ export function stubFetchUrlMap(urlMap) {
 export function setWindowLocationHref(href) {
   window.history.replaceState(null, null, href);
 }
+
+/**
+ * Converts rows of a schedule sheet that contains all times to the format used for planning:
+ * Start is a text, and only given if it is not the end of the previous row. End is always empty.
+ * @param {object[]} rows Rows with all times as float date values
+ * @returns {object[]} Rows with format used for planning
+ */
+export function toPlannedScheduleRows(rows) {
+  const toMinutes = (value) => Math.round((Number.parseFloat(value) - 25569) * 24 * 60);
+  return rows.map((row, index) => {
+    const previous = rows[index - 1];
+    const start = toMinutes(row.Start);
+    const isCalculated = previous?.Day === row.Day && toMinutes(previous.End) === start;
+    const startText = new Date(start * 60 * 1000).toISOString().substring(0, 16).replace('T', ' ');
+    return { ...row, Start: isCalculated ? '' : startText, End: '' };
+  });
+}
