@@ -2,8 +2,8 @@
 /* global describe it */
 
 import { expect } from '@esm-bundle/chai';
-import calculateScheduleTimes from '../../../scripts/services/ScheduleTimes.js';
 import { convertSheetDateValue } from '../../../scripts/utils/datetime.js';
+import calculateScheduleTimes from '../../../scripts/utils/scheduleTimes.js';
 import { toPlannedScheduleRows } from '../test-utils.js';
 
 function toText(value) {
@@ -16,7 +16,7 @@ function getTimes(rows) {
     .map(({ startTime, endTime }) => [toText(startTime), toText(endTime)]);
 }
 
-describe('services/ScheduleTimes', () => {
+describe('utils/scheduleTimes', () => {
   [2020, 2021, 2026].forEach((year) => {
     it(`calculates the same times as the original sheet of ${year}`, async () => {
       const resp = await fetch(`/test/test-data/schedule-data-${year}.json`);

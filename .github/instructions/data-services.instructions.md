@@ -69,7 +69,7 @@ Spreadsheet columns → `ScheduleEntry`: `Day`, `Track`, `Start`, `End`, `Entry`
 - `Start`/`End` are either Excel/Sheets serial numbers (years up to 2026) or text with format
   `YYYY-MM-DD HH:MM`, see `parseSheetDateValue`. They become real `Date`s via
   `convertSheetDateValue` (UTC). Times are formatted UTC (`utils/datetime.js`).
-- Empty times are calculated by `calculateScheduleTimes` (`ScheduleTimes.js`): `Start` = end of the
+- Empty times are calculated by `calculateScheduleTimes` (`utils/scheduleTimes.js`): `Start` = end of the
   previous row of the same day, `End` = `Start` + `Duration` + `FAQ`. So `Start` is only needed for
   the first row of a day, after a gap and for parallel tracks. Rows that are skipped later still
   count. The live app (`adaptto-live`) contains the same logic, keep both in sync.
@@ -118,6 +118,9 @@ as downloads. `decorateAnchors(container)` is applied during `decorateMain`.
 ## When extending the data layer
 
 - Add new domain logic here as a service/method with JSDoc, not inline in a block.
+- Services are classes that are instantiated and keep state. Files that only export stateless
+  functions belong into `scripts/utils/`, even if they contain domain logic (e.g.
+  `utils/scheduleTimes.js`).
 - Reuse `utils/path.js` (`isUrlOrPath`, `getPathName`, `getDocumentName`, `getYearFromPath`) and
   `utils/metadata.js` (`parseCSVArray`, `parseJsonArray`, `removeTitleSuffix`) rather than new regexes.
 - Fetch via `utils/fetch.js` cache helpers.

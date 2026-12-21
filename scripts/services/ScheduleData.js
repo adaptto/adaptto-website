@@ -2,10 +2,10 @@ import { convertSheetDateValue } from '../utils/datetime.js';
 import { getFetchCacheOptions, getFetchCacheOptionsForceReload } from '../utils/fetch.js';
 import { parseCSVArray, removeTitleSuffix } from '../utils/metadata.js';
 import { getPathName, isUrlOrPath } from '../utils/path.js';
+import calculateScheduleTimes from '../utils/scheduleTimes.js';
 import { getQueryIndex } from './QueryIndex.js';
 import ScheduleDay from './ScheduleDay.js';
 import ScheduleEntry from './ScheduleEntry.js';
-import calculateScheduleTimes from './ScheduleTimes.js';
 
 const validEntryTypes = new Set(['day', 'talk', 'break', 'other', 'other_rating']);
 
@@ -81,7 +81,7 @@ function getSpeakerDisplayNames(speakers, siteRootPath, queryIndex) {
 /**
  * Transforms schedule data item to schedule entry.
  * @typedef {import('./QueryIndex').default} QueryIndex
- * @typedef {import('./ScheduleTimes').ScheduleTime} ScheduleTime
+ * @typedef {import('../utils/scheduleTimes').ScheduleTime} ScheduleTime
  * @param {object} item
  * @param {ScheduleTime} time
  * @param {QueryIndex} queryIndex
