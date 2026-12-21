@@ -66,7 +66,7 @@ Spreadsheet columns → `ScheduleEntry`: `Day`, `Track`, `Start`, `End`, `Entry`
 `Duration`, `FAQ` (Q&A minutes), `Type`, `Speakers`.
 - Valid `Type`s: `day`, `talk`, `break`, `other`, `other_rating`. `day` rows are dropped from
   entries (only used implicitly).
-- `Start`/`End` are either Excel/Sheets serial numbers (years up to 2026) or text with format
+- `Start`/`End` are either Excel/Sheets serial numbers (years up to 2025) or text with format
   `YYYY-MM-DD HH:MM`, see `parseSheetDateValue`. They become real `Date`s via
   `convertSheetDateValue` (UTC). Times are formatted UTC (`utils/datetime.js`).
 - Empty times are calculated by `calculateScheduleTimes` (`utils/scheduleTimes.js`): `Start` = end of the
