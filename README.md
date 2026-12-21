@@ -9,6 +9,18 @@ adaptTo() Website based on Edge Delivery Services (AEM Franklin).
 - Preview: https://main--da-adaptto--adaptto.aem.page/
 - Live: https://adapt.to/ (https://main--da-adaptto--adaptto.aem.live/)
 
+## Authoring
+
+The content is maintained in [Document Authoring (DA)](https://da.live/#/adaptto/da-adaptto).
+
+Optionally, install the [AEM Sidekick](https://www.aem.live/docs/sidekick) browser extension to edit, preview and publish directly from the website:
+
+1. Open https://main--da-adaptto--adaptto.aem.page/ (adding the project does not work from https://adapt.to/)
+2. Right-click the Sidekick icon in the browser toolbar and select "Add this project"
+3. Sign in with your Adobe account
+
+After that, the Sidekick is also available on https://adapt.to/.
+
 ## Installation
 
 ```sh
