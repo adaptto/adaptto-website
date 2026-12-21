@@ -7,6 +7,8 @@
  * - Bold link as only content of a paragraph: `a.button.primary`
  * - Italic link as only content of a paragraph: `a.button.secondary`
  * The paragraph gets the class `button-container`.
+ * Links in list items are never decorated: DA wraps the content of list items in a paragraph
+ * in nested lists, and in the visual editor of the Experience Workspace.
  * @param {Element} element container element
  */
 // eslint-disable-next-line import/prefer-default-export
@@ -16,7 +18,7 @@ export function decorateButtons(element) {
     if (a.href !== a.textContent) {
       const up = a.parentElement;
       const twoup = a.parentElement.parentElement;
-      if (!a.querySelector('img')) {
+      if (!a.querySelector('img') && !a.closest('li')) {
         if (up.childNodes.length === 1 && (up.tagName === 'P' || up.tagName === 'DIV')) {
           a.className = 'button'; // default
           up.classList.add('button-container');

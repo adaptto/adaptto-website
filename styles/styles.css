@@ -61,6 +61,11 @@ ul {
   padding-left: calc(2 * var(--base-unit));
 }
 
+/* DA wraps content of list items in a paragraph in nested lists and in the visual editor */
+li > p:only-of-type {
+  margin: 0;
+}
+
 h1,
 h2,
 h3,

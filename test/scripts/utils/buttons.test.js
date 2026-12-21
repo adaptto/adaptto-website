@@ -38,4 +38,19 @@ describe('utils/buttons', () => {
     expect(main.querySelectorAll('.button-container').length).to.eq(0);
     expect(main.querySelectorAll('a.button').length).to.eq(0);
   });
+
+  it('does not decorate links in list items', () => {
+    const main = decorate(`
+      <ul>
+        <li><a href="/foo1">Foo 1</a></li>
+        <li><p><a href="/foo2">Foo 2</a></p></li>
+        <li><p><strong><a href="/foo3">Foo 3</a></strong></p></li>
+        <li><p><em><a href="/foo4">Foo 4</a></em></p>
+          <ul><li><a href="/foo5">Foo 5</a></li></ul>
+        </li>
+      </ul>`);
+    expect(main.querySelectorAll('.button-container').length).to.eq(0);
+    expect(main.querySelectorAll('a.button').length).to.eq(0);
+    expect(main.querySelector('a[href="/foo2"]').title).to.eq('Foo 2');
+  });
 });
