@@ -10,7 +10,7 @@ const redirectMap = [
   [new RegExp('^/$'), `/${currentYear}/`, 302],
   [new RegExp('^/cfp$'), `/${currentYear}/sign-up/call-for-papers`, 302],
   [new RegExp('^/(tickets|call-for-papers)$'), `/${currentYear}/sign-up/$1`, 302],
-  [new RegExp('^/(speaker|program-committee|gallery|code-of-conduct|contact|sponsors|venue)$'), `/${currentYear}/conference/$1`, 302],
+  [new RegExp('^/(speaker|gallery|code-of-conduct|contact|sponsors|venue)$'), `/${currentYear}/conference/$1`, 302],
   [new RegExp('^/(conference|schedule|newsletter|archive)$'), `/${currentYear}/$1`, 302],
   [new RegExp('^/(privacy|email-privacy)$'), `/${currentYear}/privacy/$1`, 302],
   // rewrite old AEM URI schema
