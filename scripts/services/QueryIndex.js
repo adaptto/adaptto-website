@@ -178,6 +178,39 @@ export default class QueryIndex {
 }
 
 /**
+ * Fetches rows from query-index.json.
+ * @param {string} queryString Query string with paging parameters
+ * @returns {Promise<{data: object[], total: number}>} Rows and total number of rows in the index
+ */
+async function fetchRows(queryString = '') {
+  const resp = await fetch(`/query-index.json${queryString}`, getFetchCacheOptions());
+  if (resp.ok) {
+    const { data = [], total = data.length } = await resp.json();
+    return { data, total };
+  }
+  return { data: [], total: 0 };
+}
+
+/**
+ * Fetches all rows from query-index.json.
+ * A single response contains 1,000 rows at most. If there are more, the remaining pages
+ * are fetched in parallel.
+ * @returns {Promise<object[]>} All rows
+ */
+async function fetchAllRows() {
+  const { data, total } = await fetchRows();
+  const pageSize = data.length;
+  const remainingPages = [];
+  if (pageSize > 0) {
+    for (let offset = pageSize; offset < total; offset += pageSize) {
+      remainingPages.push(fetchRows(`?offset=${offset}&limit=${pageSize}`));
+    }
+  }
+  const pages = await Promise.all(remainingPages);
+  return data.concat(...pages.map((page) => page.data));
+}
+
+/**
  * Get Query Index based on query-index.json.
  * The response is cached, multiple requests to this method return ths same instance.
  */
@@ -186,13 +219,7 @@ export async function getQueryIndex() {
     // eslint-disable-next-line no-async-promise-executor
     queryIndexInstancePromise = new Promise(async (resolve, reject) => {
       try {
-        let data;
-        const resp = await fetch('/query-index.json', getFetchCacheOptions());
-        if (resp.ok) {
-          const json = await resp.json();
-          data = json.data;
-        }
-        data = data || [];
+        const data = await fetchAllRows();
         const items = data.map((item) => {
           const queryIndexItem = Object.assign(new QueryIndexItem(), item);
           // remove default-meta-image.png references
