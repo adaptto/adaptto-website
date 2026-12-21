@@ -3,5 +3,5 @@ Please always provide the [GitHub issue(s)](../issues) your PR is for, as well a
 Fix #<gh-issue-id>
 
 Test URLs:
-- Before: https://main--adaptto-website--adaptto.aem.live/
-- After: https://<branch>--adaptto-website--adaptto.aem.live/
+- Before: https://main--da-adaptto--adaptto.aem.live/
+- After: https://<branch>--da-adaptto--adaptto.aem.live/

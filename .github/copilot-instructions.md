@@ -128,7 +128,7 @@ npm run lint:fix  # auto-fix lint issues
 Local preview uses the AEM CLI: `npm install -g @adobe/aem-cli` then `aem up` (or
 `npx -y @adobe/aem-cli up`; serves local code with previewed content at
 `http://localhost:3000`). CI runs build + tests and reports coverage to SonarCloud.
-PRs must include before/after test URLs (`https://<branch>--adaptto-website--adaptto.aem.page/<path>`).
+PRs must include before/after test URLs (`https://<branch>--da-adaptto--adaptto.aem.page/<path>`).
 
 ## Where to look
 
