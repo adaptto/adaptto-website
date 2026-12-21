@@ -3,7 +3,7 @@
 
 import { expect } from '@esm-bundle/chai';
 import { getScheduleData } from '../../../scripts/services/ScheduleData.js';
-import { stubFetchUrlMap } from '../test-utils.js';
+import { stubFetchUrlMap, toPlannedScheduleRows } from '../test-utils.js';
 
 stubFetchUrlMap({ '/query-index.json': '/test/test-data/query-index-schedule-2020.json' });
 const scheduleData = await getScheduleData('/test/test-data/schedule-data-2020.json');
@@ -70,5 +70,33 @@ describe('services/ScheduleData', () => {
   it('getTalkEntry-invalid', () => {
     const entry = scheduleData.getTalkEntry('/2020/schedule/invalid-entry');
     expect(entry).to.not.exist;
+  });
+
+  it('calculates missing times', async () => {
+    const { data } = await (await fetch('/test/test-data/schedule-data-2020.json')).json();
+    const json = JSON.stringify({ data: toPlannedScheduleRows(data) });
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+
+    const plannedScheduleData = await getScheduleData(url);
+    expect(plannedScheduleData.getDays()).to.eql(scheduleData.getDays());
+  });
+
+  it('considers skipped entries when calculating times', async () => {
+    const json = JSON.stringify({
+      data: [
+        {
+          Day: '1', Start: '2020-09-28 10:00', Entry: 'talk-not-published-yet', Type: 'talk', Duration: '30',
+        },
+        {
+          Day: '1', Entry: 'Break', Type: 'break', Duration: '15',
+        },
+      ],
+    });
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+
+    const [day] = (await getScheduleData(url)).getDays();
+    expect(day.entries.length).to.eq(1);
+    expect(day.entries[0].start.toISOString()).to.eq('2020-09-28T10:30:00.000Z');
+    expect(day.entries[0].end.toISOString()).to.eq('2020-09-28T10:45:00.000Z');
   });
 });

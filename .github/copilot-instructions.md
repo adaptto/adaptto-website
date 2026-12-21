@@ -17,6 +17,8 @@ framework** – plain JavaScript (ES modules), CSS, and the AEM `aem.js` library
   query index and schedule sheets, resolving speakers/talks, filtering the archive. Blocks should
   delegate data work to services, not reimplement it.
 - **Utils** (`scripts/utils/`) are small stateless helpers (DOM, dates, paths, metadata parsing).
+  Files that only export stateless functions belong here; services are classes that are
+  instantiated and keep state.
 
 ```
 content (Docs + Sheets)

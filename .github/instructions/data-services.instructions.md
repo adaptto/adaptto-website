@@ -66,9 +66,16 @@ Spreadsheet columns → `ScheduleEntry`: `Day`, `Track`, `Start`, `End`, `Entry`
 `Duration`, `FAQ` (Q&A minutes), `Type`, `Speakers`.
 - Valid `Type`s: `day`, `talk`, `break`, `other`, `other_rating`. `day` rows are dropped from
   entries (only used implicitly).
-- `Start`/`End` are Excel/Sheets serial numbers → real `Date`s via
+- `Start`/`End` are either Excel/Sheets serial numbers (years up to 2025) or text with format
+  `YYYY-MM-DD HH:MM`, see `parseSheetDateValue`. They become real `Date`s via
   `convertSheetDateValue` (UTC). Times are formatted UTC (`utils/datetime.js`).
-- A row is **invalid and skipped** if day/start/end/title/duration are missing/zero or the type is
+- Empty times are calculated by `calculateScheduleTimes` (`utils/scheduleTimes.js`): `Start` = end of the
+  previous row of the same day, `End` = `Start` + `Duration` + `FAQ`. So `Start` is only needed for
+  the first row of a day, after a gap and for parallel tracks. Rows that are skipped later still
+  count. The live app (`adaptto-live`) contains the same logic, keep both in sync.
+- An invalid `Start`/`End` is not replaced by a calculated time. The row and the following rows
+  without `Start` are skipped, so the mistake is visible on the schedule page.
+- A row is **invalid and skipped** if day/title/duration are missing/zero, start/end are unknown, or the type is
   not recognised.
 
 ### Talk rows resolve against the query index
@@ -111,6 +118,9 @@ as downloads. `decorateAnchors(container)` is applied during `decorateMain`.
 ## When extending the data layer
 
 - Add new domain logic here as a service/method with JSDoc, not inline in a block.
+- Services are classes that are instantiated and keep state. Files that only export stateless
+  functions belong into `scripts/utils/`, even if they contain domain logic (e.g.
+  `utils/scheduleTimes.js`).
 - Reuse `utils/path.js` (`isUrlOrPath`, `getPathName`, `getDocumentName`, `getYearFromPath`) and
   `utils/metadata.js` (`parseCSVArray`, `parseJsonArray`, `removeTitleSuffix`) rather than new regexes.
 - Fetch via `utils/fetch.js` cache helpers.

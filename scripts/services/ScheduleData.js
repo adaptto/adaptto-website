@@ -2,6 +2,7 @@ import { convertSheetDateValue } from '../utils/datetime.js';
 import { getFetchCacheOptions, getFetchCacheOptionsForceReload } from '../utils/fetch.js';
 import { parseCSVArray, removeTitleSuffix } from '../utils/metadata.js';
 import { getPathName, isUrlOrPath } from '../utils/path.js';
+import calculateScheduleTimes from '../utils/scheduleTimes.js';
 import { getQueryIndex } from './QueryIndex.js';
 import ScheduleDay from './ScheduleDay.js';
 import ScheduleEntry from './ScheduleEntry.js';
@@ -80,15 +81,15 @@ function getSpeakerDisplayNames(speakers, siteRootPath, queryIndex) {
 /**
  * Transforms schedule data item to schedule entry.
  * @typedef {import('./QueryIndex').default} QueryIndex
+ * @typedef {import('../utils/scheduleTimes').ScheduleTime} ScheduleTime
  * @param {object} item
+ * @param {ScheduleTime} time
  * @param {QueryIndex} queryIndex
  * @returns {ScheduleEntry}
  */
-function toEntry(item, queryIndex) {
+function toEntry(item, { startTime, endTime }, queryIndex) {
   const day = Number.parseInt(item.Day, 10) || 0;
   const track = Number.parseInt(item.Track, 10) || 0;
-  const startTime = Number.parseFloat(item.Start) || 0;
-  const endTime = Number.parseFloat(item.End) || 0;
   let title = item.Entry;
   const duration = Number.parseInt(item.Duration, 10) || 0;
   const durationFAQ = Number.parseInt(item.FAQ, 10) || 0;
@@ -96,7 +97,7 @@ function toEntry(item, queryIndex) {
   let speakers = parseCSVArray(item.Speakers);
 
   // validate entry
-  if (day === 0 || startTime === 0 || endTime === 0 || !title || duration === 0
+  if (day === 0 || !startTime || !endTime || !title || duration === 0
     || !validEntryTypes.has(type)) {
     return undefined;
   }
@@ -146,8 +147,9 @@ function toEntry(item, queryIndex) {
 function toDays(scheduleData, queryIndex) {
   // transform and collect entries per day (ignore 'day' entries)
   const entriesPerDay = new Map();
-  scheduleData.forEach((item) => {
-    const entry = toEntry(item, queryIndex);
+  const times = calculateScheduleTimes(scheduleData);
+  scheduleData.forEach((item, index) => {
+    const entry = toEntry(item, times[index], queryIndex);
     if (entry && entry.type !== 'day') {
       let entries = entriesPerDay.get(entry.day);
       if (!entries) {
