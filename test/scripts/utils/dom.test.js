@@ -2,7 +2,7 @@
 /* global describe it */
 
 import { expect } from '@esm-bundle/chai';
-import { append, prepend } from '../../../scripts/utils/dom.js';
+import { append, prepend, unwrap } from '../../../scripts/utils/dom.js';
 
 describe('utils/dom', () => {
   it('append-simple', () => {
@@ -33,5 +33,14 @@ describe('utils/dom', () => {
     const div = prepend(section, 'div', 'class1', 'class2');
     expect(div.matches('div.class1.class2')).to.true;
     expect(section.outerHTML).to.eq('<section><div class="class1 class2"></div></section>');
+  });
+
+  it('unwrap', () => {
+    const section = document.createElement('section');
+    section.innerHTML = '<li><p><a href="/x">X</a></p></li>';
+    const p = section.querySelector('p');
+    unwrap(p);
+    expect(section.querySelector('p')).to.not.exist;
+    expect(section.outerHTML).to.eq('<section><li><a href="/x">X</a></li></section>');
   });
 });

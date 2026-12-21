@@ -38,3 +38,12 @@ export function prepend(parentElement, tagName, ...classNames) {
   parentElement.prepend(el);
   return el;
 }
+
+/**
+ * Replaces an element with its children, effectively removing the element
+ * while keeping its content in place.
+ * @param {Element} element The element to unwrap
+ */
+export function unwrap(element) {
+  element.replaceWith(...element.childNodes);
+}

@@ -14,6 +14,7 @@ describe('utils/metadata', () => {
     expect(parseCSVArray('Token 1, Token 2 ')).to.eql(['Token 1', 'Token 2']);
     expect(parseCSVArray('')).to.eql([]);
     expect(parseCSVArray(undefined)).to.eql([]);
+    expect(parseCSVArray(['Token 1', ' Token 2 ', ''])).to.eql(['Token 1', 'Token 2']);
   });
 
   it('parseJsonArray', () => {
@@ -22,6 +23,8 @@ describe('utils/metadata', () => {
     expect(parseJsonArray('Token 1, Token 2 ')).to.eql(['Token 1', 'Token 2']);
     expect(parseJsonArray('')).to.eql([]);
     expect(parseJsonArray(undefined)).to.eql([]);
+    expect(parseJsonArray(['Token 1', 'Token 2'])).to.eql(['Token 1', 'Token 2']);
+    expect(parseJsonArray([])).to.eql([]);
   });
 
   it('removeTitleSuffix', () => {

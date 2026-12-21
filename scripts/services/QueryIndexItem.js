@@ -13,16 +13,16 @@ export default class QueryIndexItem {
   /** @type {string} */
   description;
 
-  /** @type {string} */
+  /** @type {string|string[]} Comma-separated string, or array in typed (DA) index */
   keywords;
 
-  /** @type {string} */
+  /** @type {string|string[]} Comma-separated string, or array in typed (DA) index */
   robots;
 
   /** @type {string} */
   image;
 
-  /** @type {string} */
+  /** @type {string|string[]} JSON array string, or array in typed (DA) index */
   tags;
 
   /** @type {string} Speaker: Affiliation/Company */
@@ -37,7 +37,7 @@ export default class QueryIndexItem {
   /** @type {string} Speaker: This speaker metadata is valid upt to the given year */
   uptoyear;
 
-  /** @type {string} Talk: Speaker assignment (speaker names or speaker path-names) */
+  /** @type {string|string[]} Talk: Speaker assignment (speaker names or speaker path-names) */
   speakers;
 
   /**
